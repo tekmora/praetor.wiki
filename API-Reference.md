@@ -31,7 +31,7 @@ components: [Button, Modal]
 <figure class="praetor-figure" id="fig-forge-federation" data-figure="forge-federation" aria-describedby="fig-forge-federation-text">
 <picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="https://cordanallm.github.io/praetor/assets/figures/forge-federation.static.svg" width="964" height="535">
-<img src="https://cordanallm.github.io/praetor/assets/figures/forge-federation.svg" alt="praetorctl builds only the GitHub driver; GitLab and Gitea drivers come from forge.NewForge, which only tests call." width="964" height="685" loading="lazy">
+<img src="https://cordanallm.github.io/praetor/assets/figures/forge-federation.svg" alt="praetorctl builds only the GitHub driver; GitLab and Gitea drivers come from forge.NewForge, which only tests call." width="964" height="705" loading="lazy">
 </picture>
 <figcaption>Multi-forge federation</figcaption>
 </figure>
@@ -41,16 +41,14 @@ components: [Button, Modal]
 <li>praetorctl commands: sync --remote (reconcileRemoteForge), issue reconcile (loadFleetIssues), needs epic --publish (publishEpicToForge), GitHub driver (NewGitHubDriver, REST client).</li>
 <li>Tests only, no production caller: forge package tests (forge_test.go), forge.NewForge (provider switch), GitLab driver (token check only), Gitea driver (gitea or forgejo).</li>
 <li>sync --remote → GitHub driver (ruleset, labels, metadata).</li>
-<li>issue reconcile → GitHub driver (list, relabel).</li>
-<li>needs epic --publish → GitHub driver (list, create).</li>
+<li>issue reconcile → GitHub driver (list, relabel, tick, close).</li>
+<li>needs epic --publish → GitHub driver (list, create, link).</li>
 <li>forge package tests → forge.NewForge (NewForge) → GitLab driver (gitlab).</li>
 <li>forge.NewForge → Gitea driver (gitea, forgejo).</li>
 <li>Scenario 1, sync --remote: sync --remote writes the branch ruleset, the label taxonomy and the repository metadata through the GitHub driver. reconcileRemoteForge checks the token, repository and origin, then calls forge.NewGitHubDriver. ReconcileProtection writes the ruleset for main and lts-* and reads it back. ReconcileLabels updates, or creates, each label from .config/labels.yaml. ReconcileRepositoryMetadata writes the declared description, homepage and missing topics, and reports visibility drift.</li>
-<li>Scenario 2, issue reconcile: issue reconcile lists the issues of each selected repository and relabels the unblocked ones. loadFleetIssues builds a GitHub driver per repository and calls ListIssues. With --dry-run=false, transitionUnblocked calls AddLabels, then RemoveLabel.</li>
-<li>Scenario 3, needs epic --publish: needs epic --publish creates the missing epic issues through the GitHub driver. publishEpicToForge passes the GitHub driver to needs.PublishPreMigrationEpic. PrepareIssueBatch checks the token and lists the existing issues by title. IssueBatch.Ensure calls CreateIssue only for a title the forge does not have yet.</li>
-<li>Scenario 4, GitLab and Gitea: Only tests reach the GitLab and Gitea drivers, and every enforcement method fails. forge_test.go calls forge.NewForge; no praetorctl command calls it. Provider gitlab returns a GitLabDriver; Authenticate only checks that a token is set. Provider gitea or forgejo returns a GiteaDriver with the same local token check. Every enforcement method returns ErrNotImplemented, which wraps errors.ErrUnsupported.</li>
-<li>The GitHub driver also implements PostStatusCheck, CreatePullRequest and UpdateIssue; no praetorctl command calls them.</li>
-<li>forge.NewForge also returns the GitHub driver for provider github; only tests call it.</li>
+<li>Scenario 2, issue reconcile: issue reconcile lists the issues of each selected repository, relabels the unblocked ones and runs the planning sync. loadFleetIssues builds a GitHub driver per repository and calls ListIssues. With --apply, transitionUnblocked calls AddLabels, then RemoveLabel. With --apply, ApplyPlanning re-reads each parent, ticks closed children with EditIssueBody and closes a finished epic with UpdateIssue.</li>
+<li>Scenario 3, needs epic --publish: needs epic --publish creates the missing epic issues through the GitHub driver and names each child in the parent. publishEpicToForge passes the GitHub driver to needs.PublishPreMigrationEpic. PrepareIssueBatch checks the token and lists the existing issues by title. IssueBatch.Ensure calls CreateIssue only for a title the forge does not have yet. Once every child exists, linkEpicChildren writes a task-list line per child into the parent with EditIssueBody.</li>
+<li>(Shortened to 2500 characters; docs/figures/forge-federation.ts holds the full content.)</li>
 </ul>
 </details>
 
