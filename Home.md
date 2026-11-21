@@ -1,17 +1,17 @@
-# cordanaLLM/praetor Wiki Portal
+# tekmora/praetor Wiki Portal
 
-Welcome to the official repository governance wiki for cordanaLLM/praetor.
+Welcome to the official repository governance wiki for tekmora/praetor.
 
 ## Governance Lifecycle Architecture
 
 <figure class="praetor-figure" id="fig-governance-lifecycle" data-figure="governance-lifecycle" aria-describedby="fig-governance-lifecycle-text">
 <picture>
-<source media="(prefers-reduced-motion: reduce)" srcset="https://cordanallm.github.io/praetor/assets/figures/governance-lifecycle.static.svg" width="678" height="662">
-<img src="https://cordanallm.github.io/praetor/assets/figures/governance-lifecycle.svg" alt="The governance lifecycle spans context compilation, policy resolution, and verification gating." width="678" height="712" loading="lazy">
+<source media="(prefers-reduced-motion: reduce)" srcset="https://tekmora.github.io/praetor/assets/figures/governance-lifecycle.static.svg" width="678" height="662">
+<img src="https://tekmora.github.io/praetor/assets/figures/governance-lifecycle.svg" alt="The governance lifecycle spans context compilation, policy resolution, and verification gating." width="678" height="712" loading="lazy">
 </picture>
 <figcaption>Governance Lifecycle</figcaption>
 </figure>
-<p><a href="https://cordanallm.github.io/praetor/wiki/Home/#fig-governance-lifecycle">Open the interactive figure</a></p>
+<p><a href="https://tekmora.github.io/praetor/wiki/Home/#fig-governance-lifecycle">Open the interactive figure</a></p>
 <details class="praetor-figure__text" id="fig-governance-lifecycle-text"><summary>Text description</summary>
 <ul>
 <li>Vendor Projections: CLAUDE.md (&lt; 300 LOC), .cursor/rules/*.mdc, .github/copilot-instructions.md, .windsurfrules, .gemini/GEMINI.md, .codex/rules.md.</li>

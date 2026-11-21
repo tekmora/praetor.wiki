@@ -30,12 +30,12 @@ components: [Button, Modal]
 
 <figure class="praetor-figure" id="fig-forge-federation" data-figure="forge-federation" aria-describedby="fig-forge-federation-text">
 <picture>
-<source media="(prefers-reduced-motion: reduce)" srcset="https://cordanallm.github.io/praetor/assets/figures/forge-federation.static.svg" width="964" height="535">
-<img src="https://cordanallm.github.io/praetor/assets/figures/forge-federation.svg" alt="praetorctl builds only the GitHub driver; GitLab and Gitea drivers come from forge.NewForge, which only tests call." width="964" height="705" loading="lazy">
+<source media="(prefers-reduced-motion: reduce)" srcset="https://tekmora.github.io/praetor/assets/figures/forge-federation.static.svg" width="964" height="535">
+<img src="https://tekmora.github.io/praetor/assets/figures/forge-federation.svg" alt="praetorctl builds only the GitHub driver; GitLab and Gitea drivers come from forge.NewForge, which only tests call." width="964" height="705" loading="lazy">
 </picture>
 <figcaption>Multi-forge federation</figcaption>
 </figure>
-<p><a href="https://cordanallm.github.io/praetor/wiki/API-Reference/#fig-forge-federation">Open the interactive figure</a></p>
+<p><a href="https://tekmora.github.io/praetor/wiki/API-Reference/#fig-forge-federation">Open the interactive figure</a></p>
 <details class="praetor-figure__text" id="fig-forge-federation-text"><summary>Text description</summary>
 <ul>
 <li>praetorctl commands: sync --remote (reconcileRemoteForge), issue reconcile (loadFleetIssues), needs epic --publish (publishEpicToForge), GitHub driver (NewGitHubDriver, REST client).</li>

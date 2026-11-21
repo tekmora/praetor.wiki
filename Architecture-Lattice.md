@@ -14,12 +14,12 @@ $$\mathcal{P}_{\text{resolved}} = \mathcal{P}_1 \sqcup \mathcal{P}_2 \sqcup \dot
 
 <figure class="praetor-figure" id="fig-lattice-join" data-figure="lattice-join" aria-describedby="fig-lattice-join-text">
 <picture>
-<source media="(prefers-reduced-motion: reduce)" srcset="https://cordanallm.github.io/praetor/assets/figures/lattice-join.static.svg" width="947" height="501">
-<img src="https://cordanallm.github.io/praetor/assets/figures/lattice-join.svg" alt="Policy layers fold in a fixed order through the lattice join; repository control overrides apply after the join." width="947" height="1104" loading="lazy">
+<source media="(prefers-reduced-motion: reduce)" srcset="https://tekmora.github.io/praetor/assets/figures/lattice-join.static.svg" width="947" height="501">
+<img src="https://tekmora.github.io/praetor/assets/figures/lattice-join.svg" alt="Policy layers fold in a fixed order through the lattice join; repository control overrides apply after the join." width="947" height="1104" loading="lazy">
 </picture>
 <figcaption>Lattice Join</figcaption>
 </figure>
-<p><a href="https://cordanallm.github.io/praetor/wiki/Architecture-Lattice/#fig-lattice-join">Open the interactive figure</a></p>
+<p><a href="https://tekmora.github.io/praetor/wiki/Architecture-Lattice/#fig-lattice-join">Open the interactive figure</a></p>
 <details class="praetor-figure__text" id="fig-lattice-join-text"><summary>Text description</summary>
 <ul>
 <li>Layers, folded in this order: 1. Defaults (builtin:defaults-v1), 2. Pinned profiles (.config/archetypes, lock digest), 3. Pinned facets (.config/archetypes/facets, lock digest), 4. External (fleet, org, deployment, workstation), 5. Repository complexity (.standards.yaml overrides.complexity), 6. Audit compat (builtin:audit-compat-v1, if Audit set).</li>

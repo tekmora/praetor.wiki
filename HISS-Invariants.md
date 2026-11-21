@@ -28,12 +28,12 @@ copies them from its "Core Directives & Invariants" table each time it regenerat
 
 <figure class="praetor-figure" id="fig-verification-ladder" data-figure="verification-ladder" aria-describedby="fig-verification-ladder-text">
 <picture>
-<source media="(prefers-reduced-motion: reduce)" srcset="https://cordanallm.github.io/praetor/assets/figures/verification-ladder.static.svg" width="604" height="743">
-<img src="https://cordanallm.github.io/praetor/assets/figures/verification-ladder.svg" alt="Four verification tiers from editor LSP to git hooks, local gate stages, and CI PR admission re-checking Exit-0 receipts." width="604" height="973" loading="lazy">
+<source media="(prefers-reduced-motion: reduce)" srcset="https://tekmora.github.io/praetor/assets/figures/verification-ladder.static.svg" width="604" height="743">
+<img src="https://tekmora.github.io/praetor/assets/figures/verification-ladder.svg" alt="Four verification tiers from editor LSP to git hooks, local gate stages, and CI PR admission re-checking Exit-0 receipts." width="604" height="973" loading="lazy">
 </picture>
 <figcaption>Verification ladder</figcaption>
 </figure>
-<p><a href="https://cordanallm.github.io/praetor/wiki/HISS-Invariants/#fig-verification-ladder">Open the interactive figure</a></p>
+<p><a href="https://tekmora.github.io/praetor/wiki/HISS-Invariants/#fig-verification-ladder">Open the interactive figure</a></p>
 <details class="praetor-figure__text" id="fig-verification-ladder-text"><summary>Text description</summary>
 <ul>
 <li>Local Workstation: 1. Editor LSP (cmd/standards-lsp), Blocked locally (commit or push refused), 2. Git Hooks (lefthook pre-commit &amp; pre-push), Signing Key (env var or key file), 3. Gate Pipeline (6 stages in internal/gating), .standards-receipt.json (Exit-0 receipt).</li>
